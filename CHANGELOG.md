@@ -1,5 +1,10 @@
 # Changelog
 
+## - 2026-11-23
+
+### Changed
+- Improved README.md and docs/docker-installation.md
+
 ## - 2026-11-20
 
 ### Added

@@ -26,8 +26,13 @@ A `Dockerfile` and a `docker-compose.yml` are provided, which you can adapt to y
    ```bash
    docker compose up -d
    ```
-8. Open the **pbc-example App** in your browser at <http://localhost:8888> (User: `admin`, Password: `admin`).
-9. Open **phpMyAdmin** at <http://localhost:8080> (User: `root`, Password: `password`).
+8. PHP needs access to the directory pbc-example/src/admin
+   ```bash
+	sudo chown -R www-data:www-data ./pbc-example/src/admin
+	sudo chmod -R 775 ./pbc-example/src/admin
+   ```
+9. Open the `pbc-example` application in your browser at <http://localhost:8888> (User: `admin`, Password: `admin`).
+10. Open **phpMyAdmin** at <http://localhost:8080> (User: `root`, Password: `password`).
 
 ## Final Notes on the Installation Process
 

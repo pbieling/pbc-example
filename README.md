@@ -45,18 +45,31 @@ The easiest way to start the installation is by using Composer:
 ```bash
 composer create-project pbieling/pbc-example pbc-example --stability dev
 ```
-Or you can clone or download the repository from github.
+
+PHP needs access to the directory ´pbc-example/src/admin´ to generate page configurations, write session files and log files, etc.
+
 ```bash
-git clone https://github.com/pbieling/pbc-example.git pbc-example
-cd pbc-example/
-composer install
+sudo chown -R www-data:www-data ./pbc-example/src/admin
+sudo chmod -R 775 ./pbc-example/src/admin
 ```
+
 Then install the JavaScript packages using npm: 
 
 ```bash
-cd htdocs/3rd
+cd pbc-example/htdocs/3rd
 npm install
 ```
+
+Or you can clone or download the repository from github.
+```bash
+git clone https://github.com/pbieling/pbc-example.git pbc-example
+cd pbc-example
+composer install
+```
+
+Next, set the permissions for ´pbc-example/src/admin´ and install the assets using **npm** as described above.
+
+
 
 ### Database installation
 
@@ -96,10 +109,10 @@ The entry could look like
 Alternatively, you can use the PHP test server, but it does not run as fast as the Apache server.
 
 ```bash
-cd pbc-example/
+cd pbc-example
 php -S localhost:8000 -t htdocs/ router.php
 ```
-Support for the Nginx web server is in preparation. I ask for a little patience.
+(Support for the Nginx web server is in preparation. I ask for a little patience.)
 
 ### Project configuration
  
