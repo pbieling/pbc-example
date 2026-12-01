@@ -606,9 +606,9 @@ CREATE TABLE `pbtask__tasks_list1` (
 --
 
 INSERT INTO `pbtask__tasks_list1` (`ID`, `Description`, `TaskClass`, `Minutes`, `Nextrun`, `LastStart`, `Status`, `Finished`, `Heartbeat`, `Fingerprint`) VALUES
-(1, 'Erster Test', 'ErsterTest', 10, '2025-09-03 16:40:22', '2025-09-03 16:35:22', 'OFF', '2025-09-03 16:37:02', '2025-09-03 16:35:22', ''),
-(2, 'Zweiter Test', 'ZweiterTest', 4, '2026-05-27 17:42:30', '2026-05-27 17:38:30', 'STOP', '2025-09-03 16:36:52', '2026-05-27 17:38:30', 'b3d7270fe4775ac6544a9df0628107ee'),
-(3, 'Dritter Test', 'DritterTest', 10, '2026-05-27 17:48:30', '2026-05-27 17:38:30', 'ON', '2026-05-27 17:41:51', '2026-05-27 17:38:30', '');
+(1, 'Erster Test', 'ErsterTest', 10, '2026-11-11 11:11:11', '2026-11-11 11:11:11', 'OFF', '2026-11-11 11:11:11', '2026-11-11 11:11:11', ''),
+(2, 'Zweiter Test', 'ZweiterTest', 4, '2026-11-11 11:11:11', '2026-11-11 11:11:11', 'OFF', '2026-11-11 11:11:11', '2026-11-11 11:11:11', ''),
+(3, 'Dritter Test', 'DritterTest', 8, '2026-11-11 11:11:11', '2026-11-11 11:11:11', 'OFF', '2026-11-11 11:11:11', '2026-11-11 11:11:11', '');
 
 -- --------------------------------------------------------
 
@@ -630,7 +630,7 @@ CREATE TABLE `pbtask__tasks_meta` (
 --
 
 INSERT INTO `pbtask__tasks_meta` (`ID`, `TaskTable`, `Description`, `RunningMode`, `LastRun`, `RunningStatus`) VALUES
-(1, 'pbtask__tasks_list1', 'Haupt-Tasks', 'normal', '2026-05-27 15:42:30', 1);
+(1, 'pbtask__tasks_list1', 'Haupt-Tasks', 'normal', '2026-05-27 15:42:30', 0);
 
 --
 -- Indizes der exportierten Tabellen

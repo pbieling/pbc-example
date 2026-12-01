@@ -54,5 +54,11 @@ return [
             'params' => ['param1' => null]],
 
     ], 
-    'events' => ['after_insert' => '\\PbClasses\\Tasks\\GenerateTaskClass']
+    'events' => ['after_insert' => '\\PbClasses\\Tasks\\GenerateTaskClass'],
+	'js_modal_input_modifyer' => [
+        'attributes' => [
+		    'TaskClass' => 'required',
+			'Description' => 'required'
+		],
+    ],
 ];

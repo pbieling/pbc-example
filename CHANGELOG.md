@@ -1,5 +1,16 @@
 # Changelog
 
+## - 2026-12-01
+
+### Changed
+- Extended Docker files to support cron and time zone adjustments.
+- Moved all Docker files to the `pbc-example/docker` directory and updated paths accordingly.
+- Updated and expanded `pbc-example/docs/docker-installation.md`.
+
+### Fixed
+- Problem with MySQL default value 'CURRENT_TIMESTAMP' in`js/table-base.js`.
+- Missing required attributes for class names in task table.
+
 ## - 2026-11-23
 
 ### Changed

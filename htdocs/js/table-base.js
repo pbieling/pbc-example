@@ -1,6 +1,14 @@
 import "../3rd/node_modules/bootstrap-show-modal/src/ShowModal.js";
 
-/* Version 2026-09-16 - I18n support
+/* Version 2026-12-01
+ * fixed:
+ * 
+ * 'getDateTime': function (fieldname, entry) {
+            if (entry === 'CURRENT_TIMESTAMP') {
+                entry = getLocalDateTimeString();
+            }
+ * 
+ * Version 2026-09-16 - I18n support
  * 
  * 
  * Version 2026-01-20 Buttonfreigabe im Footer nach "Sie haben nichts geändert"
@@ -390,7 +398,15 @@ $(document).ready(function () {
         },
 
         'getDateTime': function (fieldname, entry) {
+            if (entry === 'CURRENT_TIMESTAMP') {
+                entry = getLocalDateTimeString();
+            }
+            
             var entry_arr = entry.split(' ');
+            //console.log(entry_arr);
+            
+            
+            
             var sere = {'field_name': fieldname,
                 'field_value': entry,
                 'field_value_partdate': entry_arr[0],
@@ -431,6 +447,21 @@ $(document).ready(function () {
             return 'xl';
         }
     };
+    
+    
+    function getLocalDateTimeString(date = new Date()) {
+	const pad = (n) => String(n).padStart(2, '0');
+
+	const year = date.getFullYear();
+	const month = pad(date.getMonth() + 1);
+	const day = pad(date.getDate());
+
+	const hours = pad(date.getHours());
+	const minutes = pad(date.getMinutes());
+	const seconds = pad(date.getSeconds());
+
+	return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+}
 
     /*
      * 

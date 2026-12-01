@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/cli-cron.config.php';
-
 if (file_exists(LOCK_FILE)) {
     log_task_error ('Lockfile vorhanden. ' , __FILE__ , __LINE__);
     exit(1);

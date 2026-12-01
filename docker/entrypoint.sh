@@ -1,5 +1,8 @@
 #!/bin/sh
-set -e #Abbruch nach Fehler
+set -e #Abort on error
+
+# Start the cron daemon
+cron
 
 /usr/local/bin/bootstrap.php
 

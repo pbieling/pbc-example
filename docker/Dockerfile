@@ -1,8 +1,21 @@
 
 FROM php:8.5-apache
 
-# PHP-Erweiterungen
-RUN docker-php-ext-install pdo pdo_mysql
+
+# PHP-Erweiterungen und Cron installieren
+RUN apt-get update \
+    && apt-get install -y cron \
+    && docker-php-ext-install pdo pdo_mysql \
+    && rm -rf /var/lib/apt/lists/*
+
+
+# PHP-Konfiguration
+COPY docker/php-timezone.ini /usr/local/etc/php/conf.d/99-timezone.ini
+
+
+# Startskripte kopieren
+COPY docker/entrypoint.sh /usr/local/bin/docker-custom-entrypoint
+COPY docker/bootstrap.php /usr/local/bin/bootstrap.php
 
 # Apache DocumentRoot
 ENV APACHE_DOCUMENT_ROOT=/var/www/pbc-example/htdocs
@@ -20,9 +33,11 @@ RUN a2enmod rewrite \
     Require all granted\n\
 </Directory>' >> /etc/apache2/apache2.conf
 
-# Startskripte kopieren
-COPY pbc-example/entrypoint.sh /usr/local/bin/docker-custom-entrypoint
-COPY pbc-example/bootstrap.php /usr/local/bin/bootstrap.php
+# Set up a cron job: execute tasks.php every minute
+RUN echo '* * * * * root cd /var/www/pbc-example && /usr/bin/flock -n /tmp/pbc-tasks.lock /usr/local/bin/php /var/www/pbc-example/src/admin/system/tasks.php >> /var/log/tasks.log 2>&1' \
+    > /etc/cron.d/pbc-tasks \
+    && chmod 0644 /etc/cron.d/pbc-tasks \
+    && crontab /etc/cron.d/pbc-tasks
 
 RUN sed -i 's/\r$//' /usr/local/bin/docker-custom-entrypoint \
     && sed -i 's/\r$//' /usr/local/bin/bootstrap.php \
